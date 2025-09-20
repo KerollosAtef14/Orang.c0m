@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orange - Login & Sign Up</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+    /* Logo at top-left */
+    .logo {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+    }
+    .logo img {
+      height: 50px;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #ff7900; /* Orange brand color */
+    }
+    .input-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+    .input-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      color: #333;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #ff7900;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #e66d00;
+    }
+    .extra-links {
+      margin-top: 15px;
+      font-size: 13px;
+    }
+    .extra-links a {
+      color: #ff7900;
+      text-decoration: none;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Logo -->
+  <div class="logo">
+    <img src="logo.png" alt="Orange Logo">
+  </div>
+
+  <!-- Login Page -->
+  <div class="container" id="loginPage">
+    <h2>Login</h2>
+    <form onsubmit="event.preventDefault(); goHome();">
+      <div class="input-group">
+        <label for="loginPhone">Phone Number</label>
+        <input type="text" id="loginPhone" placeholder="01XXXXXXXXX" required>
+      </div>
+      <div class="input-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn">Login</button>
+    </form>
+    <div class="extra-links">
+      <p><a href="#">Forgot password?</a></p>
+      <p>Don't have an account? <a href="#" onclick="showSignUp()">Sign Up</a></p>
+    </div>
+  </div>
+
+  <!-- Sign Up Page -->
+  <div class="container hidden" id="signUpPage">
+    <h2>Sign Up</h2>
+    <form onsubmit="event.preventDefault(); goHome();">
+      <div class="input-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="John Doe" required>
+      </div>
+      <div class="input-group">
+        <label for="signUpPhone">Phone Number</label>
+        <input type="text" id="signUpPhone" placeholder="01XXXXXXXXX" required>
+      </div>
+      <div class="input-group">
+        <label for="signUpEmail">Email</label>
+        <input type="email" id="signUpEmail" placeholder="example@mail.com" required>
+      </div>
+      <div class="input-group">
+        <label for="signUpPassword">Password</label>
+        <input type="password" id="signUpPassword" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn">Create Account</button>
+    </form>
+    <div class="extra-links">
+      <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+    </div>
+  </div>
+
+  <script>
+    function showSignUp() {
+      document.getElementById("loginPage").classList.add("hidden");
+      document.getElementById("signUpPage").classList.remove("hidden");
+    }
+    function showLogin() {
+      document.getElementById("signUpPage").classList.add("hidden");
+      document.getElementById("loginPage").classList.remove("hidden");
+    }
+    function goHome() {
+      window.location.href = "home.html";
+    }
+  </script>
+</body>
+</html>
+
